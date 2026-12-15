@@ -27,7 +27,7 @@ export const profile = {
   // Melchior's lines double as "knowsAbout" in the structured data.
   magi: {
     melchior: {
-      role: "THE SCIENTIST",
+      role: "THE STUDENT",
       lines: ["JavaScript / React", "Python"],
     },
     balthasar: {

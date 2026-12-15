@@ -6,7 +6,6 @@ import { join } from "node:path";
 import { profile } from "./src/data/profile.js";
 import { site } from "./src/data/site.js";
 import { socials } from "./src/data/socials.js";
-import { reportPath, reports } from "./src/lib/routes.js";
 
 // Collects every character used in src/ (plus all printable ASCII) and passes
 // them to Google Fonts' `text=` parameter, so the browser downloads a tiny
@@ -103,15 +102,14 @@ function structuredData() {
   };
 }
 
-// sitemap.xml: the home page and every incident report (src/lib/routes.js),
-// stamped with the build date (the site deploys on every push).
+// sitemap.xml: the home page, stamped with the build date (the site deploys on every push).
 function sitemap() {
   return {
     name: "sitemap",
     apply: (_, { command, isSsrBuild }) => command === "build" && !isSsrBuild,
     generateBundle() {
       const today = new Date().toISOString().slice(0, 10);
-      const urls = [site.url, ...reports.map((p) => new URL(reportPath(p), site.url).href)];
+      const urls = [site.url];
       const entries = urls.map((url) => `  <url>\n    <loc>${url}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`);
       this.emitFile({
         type: "asset",
